@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Sky<span class="logo-accent">Cast</span></span>
+        </div>
+
+        <div class="nav-right">
+            <span class="live-status">
+                <span class="live-dot"></span> LIVE WEATHER
+            </span>
+            <button class="unit-btn" id="unitToggle">°C / °F</button>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-text">
+                <span class="eyebrow">WEATHER INTELLIGENCE</span>
+                <h1>Explore the weather<br>
+                    <span>around you.</span>
+                </h1>
+                <p>Real-time weather updates for every corner of the world.</p>
+            </div>
+
+            <div class="search-container">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" id="cityInput"
+                    placeholder="Enter city name (e.g. London)">
+                <button id="searchBtn">
+                    Search <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="quick-cities">
+                <span>Popular:</span>
+                <button class="city-chip" data-city="Delhi">Delhi</button>
+                <button class="city-chip" data-city="Mumbai">Mumbai</button>
+                <button class="city-chip" data-city="London">London</button>
+                <button class="city-chip" data-city="New York">New York</button>
+            </div>
+
+            <p id="message" class="message"></p>
+        </section>
+
+        <section class="weather-section" id="weatherSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CURRENT CONDITIONS</span>
+                    <h2>Today's Weather</h2>
+                </div>
+                <span class="updated" id="updatedTime">--</span>
+            </div>
+
+            <div class="weather-main">
+
+                <div class="weather-primary glass-card">
+
+                    <div class="location-info">
+                        <div>
+                            <h2 id="cityName">London</h2>
+                            <p id="countryName">United Kingdom</p>
+                        </div>
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </div>
+
+                    <div class="temperature-area">
+                        <div>
+                            <div class="temperature">
+                                <span id="temperature">--</span><span id="degree">°C</span>
+                            </div>
+                            <p id="condition">Loading weather...</p>
+                            <p class="feels">Feels like <span id="feelsLike">--</span></p>
+                        </div>
+
+                        <img id="weatherIcon" src="" alt="Weather condition">
+                    </div>
+
+                    <div class="weather-footer">
+                        <span><i class="fa-regular fa-calendar"></i>
+                            <span id="localDate">--</span>
+                        </span>
+                        <span><i class="fa-regular fa-clock"></i>
+                            <span id="localTime">--</span>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="weather-secondary">
+
+                    <div class="info-card glass-card">
+                        <div class="card-icon humidity-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <p>Humidity</p>
+                        <h3><span id="humidity">--</span><small>%</small></h3>
+                        <span class="card-note">Atmospheric moisture</span>
+                    </div>
+
+                    <div class="info-card glass-card">
+                        <div class="card-icon wind-icon">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <p>Wind Speed</p>
+                        <h3><span id="wind">--</span><small> km/h</small></h3>
+                        <span class="card-note">Current wind speed</span>
+                    </div>
+
+                    <div class="info-card glass-card">
+                        <div class="card-icon pressure-icon">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <p>Pressure</p>
+                        <h3><span id="pressure">--</span><small> mb</small></h3>
+                        <span class="card-note">Atmospheric pressure</span>
+                    </div>
+
+                    <div class="info-card glass-card">
+                        <div class="card-icon uv-icon">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <p>UV Index</p>
+                        <h3 id="uv">--</h3>
+                        <span class="card-note">Solar radiation level</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="extra-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ENVIRONMENTAL DATA</span>
+                    <h2>Air Quality & Visibility</h2>
+                </div>
+            </div>
+
+            <div class="extra-grid">
+
+                <div class="extra-card glass-card">
+                    <div class="extra-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <div>
+                        <p>US EPA Air Quality Index</p>
+                        <h3 id="aqi">--</h3>
+                        <span id="aqiStatus">Waiting for data</span>
+                    </div>
+                </div>
+
+                <div class="extra-card glass-card">
+                    <div class="extra-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div>
+                        <p>Visibility</p>
+                        <h3><span id="visibility">--</span> <small>km</small></h3>
+                        <span>Current visibility range</span>
+                    </div>
+                </div>
+
+                <div class="extra-card glass-card">
+                    <div class="extra-icon">
+                        <i class="fa-solid fa-cloud"></i>
+                    </div>
+                    <div>
+                        <p>Cloud Coverage</p>
+                        <h3><span id="cloud">--</span><small>%</small></h3>
+                        <span>Sky cloud coverage</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    
+<footer class="site-footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Sky<span class="logo-accent">Cast</span></span>
+            </div>
+
+            <p>
+                Discover the weather. Explore the world.
+                Stay connected with real-time weather updates
+                wherever you go.
+            </p>
+        </div>
+
+        <div class="footer-info">
+            <h3>Project</h3>
+            <p>Smart Weather Dashboard</p>
+            <p>Live Weather Updates</p>
+            <p>Location Based Search</p>
+        </div>
+
+        <div class="footer-info">
+            <h3>Technologies</h3>
+            <p>HTML5 & CSS3</p>
+            <p>JavaScript</p>
+            <p>WeatherAPI</p>
+        </div>
+
+        <div class="footer-developer">
+            <h3>Developed By</h3>
+            <h2>Karan Raj</h2>
+            <p>Web Developer | Tech Enthusiast</p>
+
+            <div class="social-links">
+                <a href="https://github.com/karan-raj09"
+                   target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/"
+                   target="_blank" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 <strong>Karan Raj</strong>. All Rights Reserved.</p>
+
+        <p>
+            Made with <i class="fa-solid fa-heart"></i>
+            for a smarter world.
+        </p>
+    </div>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
